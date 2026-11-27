@@ -1,7 +1,7 @@
 # Qure 图标设计规范 / Icon Design Spec
 
 本文档描述 Qure 图标集的视觉规范，用于新增或替换图标时保持一致。
-所有数值均为对本仓库 **347 张 Color、359 张 mini、314 张 Dark** 图标的逐像素实测结果（同名三套齐全的样本 200 组），非主观描述。
+所有数值均为对本仓库 **347 张 Color、359 张 mini、328 张 Light、314 张 Dark** 图标的逐像素实测结果（同名三套齐全的样本 200 组），非主观描述。
 
 ---
 
@@ -11,9 +11,11 @@
 |---|---|---|---|---|
 | Color | `IconSet/Color` | **144 × 144** | PNG, RGBA | 全透明 |
 | mini | `IconSet/mini` | **144 × 144** | PNG, RGBA | 全透明 |
+| Light | `IconSet`（根目录） | **108 × 108** | PNG, RGBA | 全透明 |
 | Dark | `IconSet/Dark` | **108 × 108** | PNG, RGBA | 全透明 |
 
-- 三套目录下同名文件必须存在（除少数历史遗留），文件名完全一致。
+- 同名文件在各套目录下必须存在（除少数历史遗留），文件名完全一致。
+- 注意 Light 与 Dark 是两套不同文件：Light 在 `IconSet/` 根目录（纯白实心），Dark 在 `IconSet/Dark/`（半透明黑），二者不可混用。
 - 不设底色块、不设圆角矩形底板、不设投影或外发光 —— 图形直接浮在透明画布上，由客户端自行合成背景。
 - 边缘只允许抗锯齿，不允许额外描边。
 
@@ -25,6 +27,7 @@
 |---|---|---|---|---|---|---|
 | Color | **0.965** | 0.875 | 1.000 | **2 px** | 0 | 8 px |
 | mini | **0.674** | 0.597 | 0.910 | **23 px** | 3 | 29 px |
+| Light | **0.667** | 0.593 | 0.944 | **18 px** | 2 | 22 px |
 | Dark | **0.667** | 0.593 | 0.981 | **18 px** | 1 | 22 px |
 
 换算成比例（以长边为基准，两侧均分）：
@@ -50,13 +53,14 @@
 |---|---|---|---|
 | Color | 品牌原始配色（可多色、可渐变） | alpha = **255**，不透明 | 全库 alpha=255 像素约 291 万，为绝对主体 |
 | mini | 单一色 **#8590A9**（`rgb(133,144,169)` 蓝灰） | alpha = **230**（≈ 90.2 %） | 全库该色像素 116 万，且**无任何 alpha=255 像素** |
+| Light | 单一色 **#FFFFFF**（纯白） | alpha = **255**，不透明 | 全库 alpha=255 像素 60 万，RGB 恒为纯白 |
 | Dark | 单一色 **#000000** | alpha = **128**（≈ 50.2 %） | 全库 alpha=128 像素 57 万，同样无 alpha=255 像素 |
 
 制作要点：
 
-- mini / Dark 是**单色剪影**：先取原 logo 的 alpha 形状，再把 RGB 整体替换为规范色，最后按比例压低 alpha。
-- mini 不是纯白，Dark 也不是纯黑实心 —— 直接填 `#FFFFFF` 或 `#000000` 全不透明是常见错误。
-- 不允许在 mini / Dark 里保留品牌色或渐变。
+- mini / Light / Dark 都是**单色剪影**：先取原 logo 的 alpha 形状，再把 RGB 整体替换为规范色，最后按比例压低 alpha。
+- mini 不是纯白，Dark 也不是纯黑实心 —— 直接填 `#FFFFFF` 或 `#000000` 全不透明是常见错误（Light 才是纯白不透明的那一套）。
+- 不允许在 mini / Light / Dark 里保留品牌色或渐变。
 
 ## 4. 图形形态
 
@@ -78,10 +82,10 @@
 
 | 文件 | 条目数 | 用途 |
 |---|---|---|
-| `QureColor.json` | 348 | 彩色策略组（推荐） |
-| `Quremini.json` | 347 | PROXY 订阅用（单色） |
-| `QureColor-All.json` | 310 | 彩色全量 |
-| `QureLight-All.json` | 319 | 浅色/Dark 全量 |
+| `QureColor.json` | 349 | 彩色策略组（推荐） |
+| `Quremini.json` | 348 | PROXY 订阅用（单色） |
+| `QureColor-All.json` | 311 | 彩色全量 |
+| `QureLight-All.json` | 320 | 浅色全量，URL 指向 `IconSet/` 根目录的纯白版本 |
 | `QureColor-AppGame / Media / Area / Other / Service / Default / Common / Server / Archived / Inhibition` | 4–99 | 分类订阅 |
 
 JSON 结构：
@@ -99,11 +103,12 @@ JSON 结构：
 
 ## 7. 新增图标检查清单
 
-- [ ] Color 144×144、mini 144×144、Dark 108×108，均 RGBA 透明底
+- [ ] Color 144×144、mini 144×144、Light 108×108、Dark 108×108，均 RGBA 透明底
 - [ ] Color 内容长边 ≈ 96 %，无底板无描边
 - [ ] mini 单色 #8590A9 @ alpha 230，内容长边 ≈ 67 %
+- [ ] Light 单色 #FFFFFF @ alpha 255，内容长边 ≈ 67 %
 - [ ] Dark 单色 #000000 @ alpha 128，内容长边 ≈ 67 %
-- [ ] 三套目录文件名一致
+- [ ] 四套目录文件名一致（Light 在 `IconSet/` 根，Dark 在 `IconSet/Dark/`）
 - [ ] 已写入 `QureColor.json`、`Quremini.json`、`QureColor-All.json`、`QureLight-All.json` 及对应分类 JSON
 - [ ] raw 链接实测返回 200
 
