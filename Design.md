@@ -61,7 +61,7 @@
 
 ## 9. 索引与订阅
 
-新增图标后更新 `Other/GereColor.json` 及对应分类索引。`name` 与文件名一致，`url` 指向本仓库的 Raw 链接，文件名中需要转义的字符按 URL 规则编码。
+新增图标后更新主订阅 `Other/GereColor.json`。`name` 与文件名一致，`url` 指向本仓库的 Raw 链接，文件名中需要转义的字符按 URL 规则编码。
 
 ```json
 {
