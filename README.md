@@ -1,10 +1,10 @@
 # Gere
 
-Gere 基于 [Koolson/Qure](https://github.com/Koolson/Qure)，是一套用于 [Quantumult X](https://github.com/crossutility/Quantumult-X/) 策略组的彩色图标。Gere 保留了 Qure 的彩色图标，也收录了原 Liquid-icon 的旗帜、飘扬旗帜和其他图标。
+Gere 是一套基于 [Koolson/Qure](https://github.com/Koolson/Qure) 的通用彩色策略组图标。Gere 保留了 Qure 的彩色图标，也收录了原 Liquid-icon 的旗帜、飘扬旗帜和其他图标。
 
 ## 使用
 
-- [Gere Color 订阅](https://raw.githubusercontent.com/Likhixang/Gere/master/Other/GereColor.json)：将此链接添加到 Quantumult X 的图标订阅。
+- [Gere Color 订阅](https://raw.githubusercontent.com/Likhixang/Gere/master/Other/GereColor.json)：支持图标订阅的客户端可直接添加此链接。
 - [浏览图标](IconSet/Color/)：手动设置单个策略组时，可打开对应图标并复制其 Raw 链接。
 - [分类订阅](Other/)：按地区、应用、流媒体等分类选用。
 
